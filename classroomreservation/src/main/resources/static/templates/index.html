@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Système de Réservation de Salles</title>
+</head>
+<body>
+<h1>Bienvenue au Système de Réservation de Salles</h1>
+<p>Utilise cette application pour réserver une salle de classe.</p>
+
+<form action="/api/reservations" method="post">
+  <label for="classroomId">ID de la Salle :</label>
+  <input type="number" id="classroomId" name="classroomId" required><br><br>
+
+  <label for="startTime">Heure de Début :</label>
+  <input type="datetime-local" id="startTime" name="startTime" required><br><br>
+
+  <label for="endTime">Heure de Fin :</label>
+  <input type="datetime-local" id="endTime" name="endTime" required><br><br>
+
+  <label for="reservedBy">Réservé par :</label>
+  <input type="text" id="reservedBy" name="reservedBy" required><br><br>
+
+  <button type="submit">Réserver</button>
+</form>
+</body>
+</html>

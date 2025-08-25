@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réservations</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="nav">
+  <a href="/">Accueil</a>
+  <a href="/salles">Salles</a>
+  <a href="/reservations">Réservations</a>
+</div>
+<div class="container">
+  <h2>Réservations existantes</h2>
+  <div th:if="${error}" class="alert" th:text="${error}"></div>
+  <table>
+    <thead><tr><th>Salle</th><th>Date</th><th>Début</th><th>Fin</th><th>Réservé par</th><th>Motif</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${reservations}">
+        <td th:text="${r.salle.code}">B-101</td>
+        <td th:text="${r.date}">2025-08-01</td>
+        <td th:text="${r.heureDebut}">08:00</td>
+        <td th:text="${r.heureFin}">10:00</td>
+        <td th:text="${r.reservePar}">Dr. X</td>
+        <td th:text="${r.motif}">CM</td>
+        <td>
+          <form th:action="@{'/reservations/' + ${r.id} + '/annuler'}" method="post">
+            <button type="submit" class="btn btn-danger">Annuler</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Créer une réservation</h3>
+  <form th:action="@{/reservations}" method="post" th:object="${reservation}">
+    <div class="form-row">
+      <div>
+        <label>Salle</label>
+        <select th:field="*{salle}">
+          <option th:each="s : ${salles}" th:value="${s}" th:text="${s.code}">B-101</option>
+        </select>
+      </div>
+      <div>
+        <label>Date</label>
+        <input type="date" th:field="*{date}">
+      </div>
+      <div>
+        <label>Début</label>
+        <input type="time" th:field="*{heureDebut}">
+      </div>
+      <div>
+        <label>Fin</label>
+        <input type="time" th:field="*{heureFin}">
+      </div>
+      <div>
+        <label>Réservé par</label>
+        <input type="text" th:field="*{reservePar}" placeholder="Nom du responsable">
+      </div>
+      <div>
+        <label>Motif</label>
+        <input type="text" th:field="*{motif}" placeholder="CM / TD / TP / EXAMEN">
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Réserver</button>
+  </form>
+</div>
+</body>
+</html>
